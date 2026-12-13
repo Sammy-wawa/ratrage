@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Texture2D" uid="uid://dmhlr77x0rcga" path="res://sprites/player.png" id="1_efxa6"]
+[ext_resource type="PackedScene" uid="uid://c6s4txiu0jn60" path="res://opening.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cd72ly07rg8rl" path="res://play_cam.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cm2csuc2yuq27" path="res://braun_spawn.tscn" id="4_1bvp3"]
+[ext_resource type="FontFile" uid="uid://qxpvmo6y5rcg" path="res://augiepixel.ttf" id="5_5vw27"]
+[ext_resource type="PackedScene" uid="uid://cj42t2mvg5dmr" path="res://cursor.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://jk8vco7af22w" path="res://shop.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://c2njt77l4jl2f" path="res://global.tscn" id="7_272bh"]
+[ext_resource type="Script" uid="uid://by2moorb2d00p" path="res://win.gd" id="9_kek77"]
+[ext_resource type="Script" uid="uid://bsgt7ixo7bgkg" path="res://tutorial.gd" id="10_4c57u"]
+
+[node name="main" type="Node2D" unique_id=1950883579]
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1592713795]
+offset_left = -747.0
+offset_top = 446.0
+offset_right = 799.0
+offset_bottom = 1353.0
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=984768163]
+position = Vector2(26.999994, 932.99994)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_efxa6")
+region_enabled = true
+region_rect = Rect2(671, 1486, 1885, 1068)
+
+[node name="opening" parent="." unique_id=1263763981 instance=ExtResource("1_ig7tw")]
+
+[node name="player" parent="." unique_id=1899962611 instance=ExtResource("3_h2yge")]
+position = Vector2(1, 946)
+
+[node name="braunSpawn" parent="." unique_id=1415534036 instance=ExtResource("4_1bvp3")]
+position = Vector2(-1, 940)
+
+[node name="walls" type="StaticBody2D" parent="." unique_id=831372466]
+collision_layer = 7
+collision_mask = 7
+
+[node name="ColorRect" type="ColorRect" parent="walls" unique_id=997993059]
+visible = false
+offset_left = -698.0
+offset_top = 470.0
+offset_right = 782.0
+offset_bottom = 630.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="walls" unique_id=1426286034]
+visible = false
+offset_left = 540.0
+offset_top = 535.0
+offset_right = 755.0
+offset_bottom = 1317.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="walls" unique_id=16446646]
+visible = false
+offset_left = -629.0
+offset_top = 1230.0
+offset_right = 642.0
+offset_bottom = 1428.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="walls" unique_id=1892171566]
+visible = false
+offset_left = -392.0
+offset_top = 493.0
+offset_right = 320.0
+offset_bottom = 685.0
+color = Color(0, 0, 0, 1)
+
+[node name="hitbox" type="CollisionPolygon2D" parent="walls" unique_id=995193861]
+polygon = PackedVector2Array(-230, 676, -216, 717, 147, 708, 152, 661, 540, 659, 548, 1198, -504, 1213, -511, 670, -407, 665, 705, 481, -704, 478, -718, 1365, 711, 1358, 711, 485, -399, 665)
+
+[node name="playCam" type="Camera2D" parent="." unique_id=56087868]
+position = Vector2(0, 940)
+script = ExtResource("2_0xm2m")
+
+[node name="Label" type="Label" parent="playCam" unique_id=1462908127]
+offset_left = -72.0
+offset_top = -301.0
+offset_right = 73.0
+offset_bottom = -253.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 49
+text = "health"
+
+[node name="raging" type="ColorRect" parent="playCam" unique_id=207236846]
+visible = false
+offset_left = -776.0
+offset_top = -542.0
+offset_right = 781.0
+offset_bottom = 448.0
+color = Color(0.8784314, 0, 0.2901961, 0.2)
+
+[node name="shop" parent="." unique_id=1817365168 instance=ExtResource("6_7mycd")]
+position = Vector2(358, 830)
+
+[node name="global" parent="." unique_id=1391580695 instance=ExtResource("7_272bh")]
+
+[node name="cusor" parent="." unique_id=1451024795 instance=ExtResource("5_lquwl")]
+position = Vector2(0, 855)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=114521571]
+offset_left = 799.0
+offset_top = -353.0
+offset_right = 2017.0
+offset_bottom = 344.0
+color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=329207964]
+position = Vector2(1407, 0)
+script = ExtResource("9_kek77")
+
+[node name="Label" type="Label" parent="." unique_id=1888431104]
+offset_left = 1302.0
+offset_top = -30.0
+offset_right = 1494.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 60
+text = "YOU WIN!"
+
+[node name="tutorial" type="Node2D" parent="." unique_id=1090134426]
+script = ExtResource("10_4c57u")
+
+[node name="Label" type="Label" parent="tutorial" unique_id=426200417]
+offset_left = -158.0
+offset_top = 709.0
+offset_right = 157.0
+offset_bottom = 747.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "THIS IS BRAUN-BRAUN"
+
+[node name="Label2" type="Label" parent="tutorial" unique_id=1598113267]
+offset_left = -107.0
+offset_top = 753.0
+offset_right = 106.0
+offset_bottom = 791.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "HE HATES YOU"
+
+[node name="Label3" type="Label" parent="tutorial" unique_id=974379134]
+offset_left = -241.0
+offset_top = 713.0
+offset_right = 240.0
+offset_bottom = 792.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "IF YOU DROP DOWN TO LOW HEALTH
+YOU WILL BECOME ENRAGED"
+
+[node name="Label4" type="Label" parent="tutorial" unique_id=1288783603]
+offset_left = -57.0
+offset_top = 797.0
+offset_right = 59.0
+offset_bottom = 835.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "KILL HIM"
+
+[node name="Label5" type="Label" parent="tutorial" unique_id=1135127443]
+offset_left = -245.0
+offset_top = 1162.0
+offset_right = 250.0
+offset_bottom = 1200.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "[WASD TO MOVE, CLICK TO SHOOT]"
+
+[node name="Label6" type="Label" parent="tutorial" unique_id=1271753188]
+offset_left = -502.0
+offset_top = 875.0
+offset_right = -7.0
+offset_bottom = 954.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "purchase things in the shop
+in exchange for hearts"
+
+[node name="Label7" type="Label" parent="tutorial" unique_id=466243402]
+offset_left = -509.0
+offset_top = 964.0
+offset_right = -14.0
+offset_bottom = 1043.0
+theme_override_fonts/font = ExtResource("5_5vw27")
+theme_override_font_sizes/font_size = 39
+text = "click done to continue"
+
+[connection signal="introDone" from="opening" to="braunSpawn" method="_on_opening_intro_done"]
+[connection signal="introDone" from="opening" to="playCam" method="_on_opening_intro_done"]
+[connection signal="introDone" from="opening" to="tutorial" method="_on_opening_intro_done"]
+[connection signal="nextLevel" from="shop" to="player" method="_on_shop_next_level"]
+[connection signal="nextLevel" from="shop" to="braunSpawn" method="_on_shop_next_level"]

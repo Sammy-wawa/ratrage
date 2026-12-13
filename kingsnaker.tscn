@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cub5301wiyhbc"]
+
+[ext_resource type="Script" uid="uid://ch7bdebwlsg0o" path="res://snakeboss.gd" id="1_6np5b"]
+[ext_resource type="Texture2D" uid="uid://dxjnsd157apxv" path="res://sprites/sketch1797137868192.png" id="2_6np5b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xswjm"]
+size = Vector2(44, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6np5b"]
+size = Vector2(57, 44)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1630405158 groups=["damaging"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_6np5b")
+
+[node name="Candycane" type="Sprite2D" parent="." unique_id=359489023]
+unique_name_in_owner = true
+position = Vector2(80.50001, -0.5000037)
+scale = Vector2(0.7357724, 0.10243905)
+
+[node name="Candycane2" type="Sprite2D" parent="." unique_id=1050248966]
+position = Vector2(0, 17)
+scale = Vector2(0.7357724, 0.10243905)
+
+[node name="dashcharge" type="Timer" parent="." unique_id=975980138]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
+[node name="spincharge" type="Timer" parent="." unique_id=1658342087]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="reload" type="Timer" parent="." unique_id=1832526254]
+wait_time = 0.5
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=40910274]
+shape = SubResource("RectangleShape2D_xswjm")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=894128194]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1260823876]
+shape = SubResource("RectangleShape2D_6np5b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=603065597]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_6np5b")
+region_enabled = true
+region_rect = Rect2(739, 1203, 153, 94)
+
+[connection signal="timeout" from="reload" to="." method="_on_reload_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

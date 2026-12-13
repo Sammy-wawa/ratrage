@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c6s4txiu0jn60"]
+
+[ext_resource type="Script" uid="uid://408n67oquy0m" path="res://opening.gd" id="1_hsrnu"]
+[ext_resource type="Texture2D" uid="uid://bbncrt3g7u4sf" path="res://sprites/COVERART.png" id="3_gggm5"]
+[ext_resource type="FontFile" uid="uid://qxpvmo6y5rcg" path="res://augiepixel.ttf" id="3_ulneq"]
+
+[node name="opening" type="Node2D" unique_id=1263763981]
+script = ExtResource("1_hsrnu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1822342293]
+offset_left = -590.0
+offset_top = -339.0
+offset_right = 592.0
+offset_bottom = 348.0
+color = Color(0, 0, 0, 1)
+
+[node name="introcamera" type="Camera2D" parent="." unique_id=283295813]
+position = Vector2(-3.0517578e-05, 4.7683716e-07)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Label" type="Label" parent="." unique_id=1079258178]
+offset_left = -228.0
+offset_top = -254.0
+offset_right = 228.0
+offset_bottom = -196.0
+theme_override_fonts/font = ExtResource("3_ulneq")
+theme_override_font_sizes/font_size = 60
+text = "game thing i guess"
+
+[node name="Label2" type="Label" parent="." unique_id=2100419048]
+offset_left = -122.0
+offset_top = 250.0
+offset_right = 123.0
+offset_bottom = 294.0
+theme_override_fonts/font = ExtResource("3_ulneq")
+theme_override_font_sizes/font_size = 45
+text = "click to start"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=267409063]
+position = Vector2(49, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_gggm5")
+region_enabled = true
+region_rect = Rect2(784, 1143, 838, 1026)
+
+[node name="fade" type="ColorRect" parent="." unique_id=1155688467]
+visible = false
+offset_left = -605.0
+offset_top = -337.0
+offset_right = 605.0
+offset_bottom = 362.0
+color = Color(0, 0, 0, 1)

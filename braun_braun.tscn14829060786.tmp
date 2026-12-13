@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dy2wr7enk5v60"]
+
+[ext_resource type="Script" uid="uid://c1y1j5q41giy" path="res://braun_braun.gd" id="1_y3x15"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_6ut4f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y3x15"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6ut4f")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(57, 60)
+
+[node name="braunBraun" type="CharacterBody2D" unique_id=2099761623]
+script = ExtResource("1_y3x15")
+
+[node name="braunSprite" type="AnimatedSprite2D" parent="." unique_id=1611184140]
+position = Vector2(0, -22)
+scale = Vector2(0.53125, 0.4921875)
+sprite_frames = SubResource("SpriteFrames_y3x15")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1935870572]
+position = Vector2(1.5, -21)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="cooldown" type="Timer" parent="." unique_id=1201114409]
+wait_time = 2.0
+one_shot = true

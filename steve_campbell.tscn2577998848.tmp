@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://fhgu2tfxl1ka"]
+
+[ext_resource type="Script" uid="uid://b6f0smsv37bgl" path="res://cambelsteve.gd" id="1_oqfbr"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_oqfbr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(48, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(40, 42)
+
+[node name="Characterbody2d" type="CharacterBody2D" unique_id=1859743002 groups=["damaging"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_oqfbr")
+
+[node name="Screenshot20261205183937" type="Sprite2D" parent="." unique_id=38935652]
+position = Vector2(0, -9.536743e-07)
+scale = Vector2(0.38802084, 0.38020837)
+texture = ExtResource("2_oqfbr")
+
+[node name="bulletspawn" type="Node2D" parent="." unique_id=1439454560]
+
+[node name="gun" type="Sprite2D" parent="bulletspawn" unique_id=29186361]
+position = Vector2(0, 1)
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(1363, 1589, 297, 49)
+
+[node name="cooldown" type="Timer" parent="bulletspawn" unique_id=1167155107]
+unique_name_in_owner = true
+wait_time = 0.3
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1155661415]
+position = Vector2(0, 14.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1890232629]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1102682744]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[connection signal="timeout" from="bulletspawn/cooldown" to="bulletspawn" method="_on_cooldown_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

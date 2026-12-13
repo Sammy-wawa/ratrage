@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dfdrj85pcuqgq"]
+
+[ext_resource type="Script" uid="uid://bksfp80fcntox" path="res://button.gd" id="1_r04n3"]
+
+[node name="Button" type="Button" unique_id=1613199493]
+offset_left = -39.0
+offset_top = -15.0
+offset_right = 41.0
+offset_bottom = 16.0
+text = "+damage"
+script = ExtResource("1_r04n3")
+
+[node name="description" type="Label" parent="." unique_id=1043881334]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = 16.5
+offset_right = 92.0
+offset_bottom = 93.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "increases damage by .5
+costs 4 hearts"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

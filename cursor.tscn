@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj42t2mvg5dmr"]
+
+[ext_resource type="Texture2D" uid="uid://dmhlr77x0rcga" path="res://sprites/player.png" id="1_5l68f"]
+[ext_resource type="Script" uid="uid://dekmgi1dkao6a" path="res://cursor.gd" id="2_5l68f"]
+
+[node name="cusor" type="Sprite2D" unique_id=1451024795]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_5l68f")
+region_enabled = true
+region_rect = Rect2(1439, 1088, 109, 129)
+script = ExtResource("2_5l68f")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cm2csuc2yuq27"]
+
+[ext_resource type="Script" uid="uid://2sh4d0c4nvll" path="res://braun_spawn.gd" id="1_0mj6x"]
+
+[node name="braunSpawn" type="Node2D" unique_id=1415534036]
+script = ExtResource("1_0mj6x")

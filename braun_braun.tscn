@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dy2wr7enk5v60"]
+
+[ext_resource type="Script" uid="uid://c1y1j5q41giy" path="res://braun_braun.gd" id="1_y3x15"]
+[ext_resource type="Texture2D" uid="uid://dmhlr77x0rcga" path="res://sprites/player.png" id="2_6ut4f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ut4f"]
+atlas = ExtResource("2_6ut4f")
+region = Rect2(333, 666, 333, 333)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0q04x"]
+atlas = ExtResource("2_6ut4f")
+region = Rect2(0, 666, 333, 333)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y3x15"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ut4f")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0q04x")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(44, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ut4f"]
+size = Vector2(32, 55)
+
+[node name="braunBraun" type="CharacterBody2D" unique_id=2099761623 groups=["damaging"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_y3x15")
+
+[node name="braunSprite" type="AnimatedSprite2D" parent="." unique_id=1611184140]
+position = Vector2(-1, -22)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_y3x15")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1935870572]
+position = Vector2(-6, 4)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="cooldown" type="Timer" parent="." unique_id=1201114409]
+wait_time = 4.0
+one_shot = true
+
+[node name="hurt" type="Area2D" parent="." unique_id=1129116526]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurt" unique_id=876479834]
+position = Vector2(-7, -16)
+shape = SubResource("RectangleShape2D_6ut4f")
+
+[connection signal="area_entered" from="hurt" to="." method="_on_hurt_area_entered"]

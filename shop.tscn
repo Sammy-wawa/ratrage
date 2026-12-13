@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://jk8vco7af22w"]
+
+[ext_resource type="Script" uid="uid://bivn0wtavgpc4" path="res://shop.gd" id="1_viryw"]
+[ext_resource type="AudioStream" uid="uid://bhsudyp6y5xpa" path="res://sounds/takedamage.wav" id="2_e7rdd"]
+
+[node name="shop" type="Node2D" unique_id=1817365168]
+script = ExtResource("1_viryw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1435161379]
+offset_left = -163.0
+offset_top = -166.0
+offset_right = 165.0
+offset_bottom = 374.0
+color = Color(0.24712995, 0.16515413, 0.05926013, 1)
+
+[node name="Label" type="Label" parent="." unique_id=325027242]
+offset_left = -21.0
+offset_top = -166.0
+offset_right = 23.0
+offset_bottom = -143.0
+text = "SHOP"
+
+[node name="done" type="Button" parent="." unique_id=1681472933]
+offset_left = -55.0
+offset_top = 316.0
+offset_right = 56.0
+offset_bottom = 354.0
+text = "done"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1573041138]
+position = Vector2(0, -53)
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1554509954]
+position = Vector2(0, 86)
+
+[node name="Node2D3" type="Node2D" parent="." unique_id=1624391701]
+position = Vector2(0, 201)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1500231736]
+stream = ExtResource("2_e7rdd")
+
+[connection signal="pressed" from="done" to="." method="_on_done_pressed"]
